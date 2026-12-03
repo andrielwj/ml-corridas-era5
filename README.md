@@ -13,7 +13,7 @@ Este projeto investiga se o estresse térmico matutino exerce maior impacto pred
 
 - **Volume de Dados:** 10,51 milhões de registros brutos refinados via **Arquitetura Medalhão** (DuckDB) para **7.262.229 participações auditadas** em **8.112 eventos únicos** (provas de 5 km a 42 km).
 - **Acoplamento Climático:** Integração horária com a reanálise climática global **ERA5** (janela matutina das 06h00 às 11h00, fuso `America/Sao_Paulo`).
-- **Protocolo Anti-Vazamento:** Particionamento *Holdout* 80/20 agrupado estritamente por `event_id` (`SEED=42`), isolando **1.487.501 atletas** (1.621 eventos) no conjunto de teste cego.
+- **Protocolo Anti-Vazamento:** Particionamento *holdout* 80/20 agrupado por `event_id` (`SEED=42`), com **1.487.501 participações** de **1.621 eventos** no conjunto de teste.
 - **Modelagem e Explicabilidade:** Comparação entre Regressão Ridge, Random Forest, MLP Regressor e **XGBoost**, com interpretação global e curvas não-lineares via **TreeSHAP**.
 
 ---
@@ -41,7 +41,7 @@ Este projeto investiga se o estresse térmico matutino exerce maior impacto pred
 | Umidade Relativa (%) | 0,0824 | 4,94 | 5,59% |
 | Precipitação Matutina (mm) | 0,0347 | 2,08 | 2,36% |
 
-- **Microclima Agregado vs. Idade:** Somadas as variáveis meteorológicas, o complexo microclimático responde por **23,75%** da capacidade explicativa do modelo — cerca de **2,6 vezes** o peso da idade cronológica estimada (**9,09%**).
+- **Microclima Agregado vs. Idade:** As variáveis meteorológicas somam **23,75%** da importância relativa total medida pelo TreeSHAP, cerca de **2,6 vezes** a importância da idade cronológica estimada (**9,09%**).
 - **Limiares Não-Lineares:** Aceleração acentuada da perda de rendimento acima de **~25,5 °C** de temperatura aparente e transição da contribuição etária para penalizadora próximo aos **50–51 anos**.
 
 ---
@@ -56,17 +56,18 @@ Devido ao tamanho dos arquivos processados e dos modelos serializados, os artefa
 
 ## Como Reproduzir
 
-1. Clone o repositório:
-   ```bash
-   git clone [https://github.com/andrielwj/ml-corridas-era5.git](https://github.com/andrielwj/ml-corridas-era5.git)
-   cd ml-corridas-era5
-   ```
-2. Baixe e extraia o pacote `dados_modelos.zip` na seção [Releases](https://github.com/andrielwj/ml-corridas-era5/releases).
-3. Instale as dependências principais (ou execute diretamente no **Google Colab**):
-   ```bash
-   pip install duckdb pandas numpy scikit-learn xgboost shap matplotlib
-   ```
-4. Abra e execute o notebook [`código_final.ipynb`](./código_final.ipynb) na ordem das células (carregamento dos artefatos → tabelas de métricas e SHAP → análise visual das figuras).
+### Opção 1 — Google Colab
+
+[Abra `código.ipynb` no Google Colab](https://colab.research.google.com/drive/1o29t-w6njS_oKksoSGSkY2qTkd-J-pTi?usp=sharing) e selecione **Ambiente de execução → Executar tudo**.
+
+### Opção 2 — Execução local no Jupyter
+
+```bash
+git clone https://github.com/andrielwj/ml-corridas-era5
+cd ml-corridas-era5
+```
+
+Abra [`código.ipynb`](./c%C3%B3digo.ipynb) no Jupyter e execute todas as células na ordem.
 
 ---
 
